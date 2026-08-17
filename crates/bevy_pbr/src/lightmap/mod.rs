@@ -89,6 +89,9 @@ pub struct Lightmap {
     /// The lightmap texture.
     pub image: Handle<Image>,
 
+    /// Optional indirect-only lightmap paired with the direct lightmap.
+    pub indirect_image: Option<Handle<Image>>,
+
     /// The rectangle within the lightmap texture that the UVs are relative to.
     ///
     /// The top left coordinate is the `min` part of the rect, and the bottom
@@ -326,6 +329,7 @@ impl Default for Lightmap {
     fn default() -> Self {
         Self {
             image: Default::default(),
+            indirect_image: None,
             uv_rect: Rect::new(0.0, 0.0, 1.0, 1.0),
             bicubic_sampling: false,
         }
